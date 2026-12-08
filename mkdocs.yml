@@ -89,7 +89,7 @@ extra_css:
 nav:
   - Home: index.md
   - C++ Fundamentals: fundamentals/
-  - OOP: oop/
+  - C++ OOP: oop/
   - STL: stl/
   - Modern C++: modern-features/
   - Interview Questions: interview/
