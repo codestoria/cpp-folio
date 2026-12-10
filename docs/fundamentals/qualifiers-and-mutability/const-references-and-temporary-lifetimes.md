@@ -288,7 +288,7 @@ Ada Lovelace
 
 A `const T&` parameter is useful for read-only access to an existing object without copying it. A temporary passed as an argument remains alive through the full-expression containing the call, so the function can use it during that call. The function must not retain a reference beyond the object's lifetime.
 
-For example, a local object is destroyed when its function exits; returning a reference to it leaves a dangling reference. Return an owned value when the caller needs an independent result. See [Const in Function Parameters and Return Types](const-in-functions-and-returns.md) for parameter and return type design.
+For example, a local object is destroyed when its function exits; returning a reference to it leaves a dangling reference. Return an owned value when the caller needs an independent result.
 
 ## Common pitfalls
 
