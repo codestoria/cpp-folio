@@ -34,7 +34,7 @@ Both operations copy something. The difference is what gets copied: an integer v
 
 ## What exactly is `const`?
 
-![C++ Top-Level vs. Low-Level const: Where does the const restriction apply?](../../assets/figures/fundamentals/qualifiers-and-mutability/top-level-vs-low-level-const.jpg)
+![C++ Top-Level vs. Low-Level const: Where does the const restriction apply?](../../assets/figures/fundamentals/qualifiers-and-mutability/top-level-and-low-level-const/cpp-top-level-vs-low-level-const.jpg)
 
 Start with two questions whenever you encounter a `const` declaration:
 
@@ -85,6 +85,10 @@ A useful mental model is a read-only handle[^handle-model]: a handle may restric
 | `const int* const p` | Yes | Yes | No | No |
 
 The declarations in the table describe types, not complete initialized definitions. The modification column assumes that the pointer designates a live, valid object of the appropriate type.
+
+The diagram illustrates these two independent restrictions: redirecting the pointer and writing through it.
+
+![Four pointer constness combinations: pointer reassignment and modification through the pointer](../../assets/figures/fundamentals/qualifiers-and-mutability/top-level-and-low-level-const/cpp-pointer-constness.jpg)
 
 ### Try all four forms
 
@@ -226,6 +230,8 @@ Expected output:
 
 Binding a reference does not copy the target. A mutable lvalue reference of type `int&` cannot bind to a `const int` object. A `const int&` can bind to either a mutable or const integer.
 
+For which object a reference binds to, including temporary objects, and how long that object remains alive, continue with [Const References and Temporary Lifetimes](const-references-and-temporary-lifetimes.md).
+
 ## Reading complex declarations
 
 ### East const and west const
@@ -261,6 +267,7 @@ The outermost pointer is mutable. Both inner qualifications are low-level relati
 For declarations involving arrays, functions, and parentheses, the clockwise / spiral rule can be a useful reading aid. It is not a substitute for the declaration grammar: postfix array and function declarators bind more tightly than prefix pointer declarators unless parentheses change the grouping.
 
 ??? info "Declarator grouping examples"
+
     - `int* p[3]`: array of 3 pointers to `int` (`[3]` binds before `*`).
     - `int (*p)[3]`: pointer to an array of 3 `int`s (parentheses bind `*` first).
     - `int* f()`: function taking no parameters and returning `int*` (`()` binds before `*`).
