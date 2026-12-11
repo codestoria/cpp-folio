@@ -222,7 +222,7 @@ int main() {
 }
 ```
 
-Expected output:
+Output:
 
 ```text
 30 20
@@ -303,7 +303,7 @@ int main() {
 }
 ```
 
-Expected output:
+Output:
 
 ```text
 10
