@@ -1,2 +1,3 @@
 - [Top-Level and Low-Level const](top-level-and-low-level-const.md)
 - [Const References and Temporary Lifetimes](const-references-and-temporary-lifetimes.md)
+- [Const in Function Parameters and Return Types](const-in-functions-and-returns.md)
