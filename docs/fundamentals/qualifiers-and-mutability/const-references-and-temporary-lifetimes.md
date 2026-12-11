@@ -118,7 +118,7 @@ Implicit conversions must be valid, and not every possible type can bind to ever
 
 ## Temporary lifetime extension
 
-### Why a temporary can outlive its initializer?
+### Why can a temporary outlive its initializer?
 
 A temporary object is normally destroyed at the end of the full-expression that creates it. Directly binding a local const lvalue reference to a materialized temporary in an eligible initializer extends the temporary's lifetime to the lifetime of that reference.
 
@@ -201,7 +201,7 @@ The temporary bound to the function's reference parameter survives until the end
 
 ## Const qualification of reference types
 
-### Why `T& const` is invalid?
+### Why is `T& const` invalid?
 
 References cannot be reseated, so there is no useful top-level const qualification to apply to a reference itself.
 
@@ -230,7 +230,7 @@ int main() {
 
 `const Ref` is not equivalent to `const int&` when `Ref` is an alias for `int&`.
 
-### Why `const T&&` is valid?
+### Why is `const T&&` valid?
 
 Unlike `T& const`, `const T&&` is valid syntax. It declares an rvalue reference to const-qualified `T`, not a const-qualified reference.
 
