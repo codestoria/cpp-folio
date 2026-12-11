@@ -119,7 +119,7 @@ int main() {
 }
 ```
 
-Expected output:
+Output:
 
 ```text
 30 30
@@ -151,7 +151,7 @@ int main() {
 }
 ```
 
-Expected output:
+Output:
 
 ```text
 42 100
@@ -184,7 +184,7 @@ int main() {
 }
 ```
 
-Expected output:
+Output:
 
 ```text
 25
