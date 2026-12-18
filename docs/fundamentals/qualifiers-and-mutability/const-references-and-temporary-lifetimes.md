@@ -229,7 +229,7 @@ int main() {
     std::cout << direct << '\n';
 
     // const int& saved = Point{10}.get_x();  // Dangles after this declaration.
-    std::cout << Point{10}.get_x() << '\n';  // Read within the same full-expression.
+    std::cout << Point{10}.get_x() << '\n';   // Read within the same full-expression.
 }
 ```
 
