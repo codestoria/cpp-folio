@@ -1,2 +1,4 @@
 - [Expression Types and Value Categories](expression-types-and-value-categories.md)
 - [Move Semantics and std::move](move-semantics-and-std-move.md)
+- [Reference Collapsing and Template Argument Deduction](reference-collapsing-and-template-deduction.md)
+- [Forwarding References and Perfect Forwarding](forwarding-references-and-perfect-forwarding.md)
