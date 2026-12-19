@@ -320,7 +320,7 @@ In the first declaration, binding `direct` to the prvalue `std::string{"hello"}`
 
 In the second declaration, the temporary binds to the reference parameter of `std::move`. Like `identity`, `std::move` returns a reference to its argument. The call is an xvalue, so `via_move` can bind to the same string. **The binding is valid, but the temporary is destroyed at the semicolon.** From that point on, `via_move` dangles. Changing its type to `const std::string&` would leave the destruction point unchanged.
 
-Why is `s` safe with the same initializer? `std::move` itself moves nothing. Here, `s` is a separate `std::string` object. Its move constructor runs while the temporary is still alive. Destroying the temporary at the semicolon leaves `s` alive until the end of `main`. In practice, you can simply write `std::string s{"hello"};`.
+Why is `s` safe with the same initializer? `std::move` itself moves nothing. Here, `s` is a separate `std::string` object. Its move constructor runs while the temporary is still alive. Destroying the temporary at the semicolon leaves `s` alive until the end of `main`. In practice, prefer `std::string s{"hello"};` to avoid the unnecessary move.
 
 ### Lifetime extension at a glance
 
