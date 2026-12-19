@@ -288,10 +288,47 @@ Binding `dangling` to the returned reference does not extend the string's lifeti
 
 [cpp-temporary-lifetime]: ../../assets/figures/fundamentals/qualifiers-and-mutability/const-references-and-temporary-lifetimes/cpp-temporary-lifetime.jpg
 
+### Why does adding `std::move` change the lifetime?
+
+Both `direct` and `via_move` below are local rvalue references. Why is only the first safe to read after both declarations? A compiler may warn about the dangling reference and the unnecessary move in this example.
+
+```cpp
+#include <iostream>
+#include <string>
+#include <utility>
+
+int main() {
+    std::string&& direct = std::string{"hello"};
+    [[maybe_unused]] std::string&& via_move = std::move(std::string{"hello"});
+
+    std::cout << direct << '\n';
+    // std::cout << via_move << '\n';  // Undefined behavior if executed.
+
+    std::string s = std::move(std::string{"hello"});
+    std::cout << s << '\n';
+}
+```
+
+Output:
+
+```text
+hello
+hello
+```
+
+In the first declaration, binding `direct` to the prvalue `std::string{"hello"}` materializes a temporary string. That binding extends the string's lifetime to the end of `main`, just as it would for a local `const std::string&`.
+
+In the second declaration, the temporary binds to the reference parameter of `std::move`. Like `identity`, `std::move` returns a reference to its argument. The call is an xvalue, so `via_move` can bind to the same string. **The binding is valid, but the temporary is destroyed at the semicolon.** From that point on, `via_move` dangles. Changing its type to `const std::string&` would leave the destruction point unchanged.
+
+Why is `s` safe with the same initializer? `std::move` itself moves nothing. Here, `s` is a separate `std::string` object. Its move constructor runs while the temporary is still alive. Destroying the temporary at the semicolon leaves `s` alive until the end of `main`. In practice, you can simply write `std::string s{"hello"};`.
+
+### Lifetime extension at a glance
+
 | Binding situation | Temporary lifetime |
 | --- | --- |
 | `const T& r = T{};` (local variable) | Until `r` reaches the end of its lifetime |
 | `T&& r = T{};` (local variable) | Until `r` reaches the end of its lifetime |
+| `T&& r = std::move(T{});` (local variable) | Until the end of the declaration's full-expression |
 | `consume(T{})` with a reference parameter | Until the end of the full-expression containing the call |
 | Initializing a second reference from the first | Does not extend the original lifetime again |
 | `return T{};` from a function returning `const T&` | Temporary destroyed at the end of the full-expression in the return statement in C++17/20 |
