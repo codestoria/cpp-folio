@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{# Material treats alternate URLs as site roots and fetches sitemap.xml below
+   each one. The i18n plugin already publishes page alternates in sitemap.xml
+   and links the language menu directly to the corresponding pages. #}
+{% block site_meta %}
+  {% for line in super().splitlines() if 'hreflang=' not in line %}
+    {{ line }}
+  {% endfor %}
+{% endblock %}
