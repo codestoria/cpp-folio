@@ -63,7 +63,9 @@ The second line of output hides an important difference. **`*ptr` names `b`, and
 
 ### Declarations versus expressions
 
-A **pointer variable** is an object that stores a pointer value. A **reference** binds to an object or function and acts as an alias for it. To read the opening example, start by checking where `*` and `&` appear.
+A **pointer variable** is an object that stores a pointer value. A **reference** binds to an object or function and acts as an alias for it.
+
+To read the opening example, start by checking where `*` and `&` appear.
 
 | Code | Context | Meaning |
 | --- | --- | --- |
