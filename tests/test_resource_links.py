@@ -93,10 +93,14 @@ class ResourceLinksTests(unittest.TestCase):
                         soup = BeautifulSoup(html, "html.parser")
                         # Material probes every alternate link as a site root
                         # and every dynamic GitHub source for a latest release.
-                        self.assertFalse(soup.select('head link[rel="alternate"][hreflang]'))
+                        self.assertFalse(
+                            soup.select('head link[rel="alternate"][hreflang]')
+                        )
                         self.assertFalse(soup.select('[data-md-component="source"]'))
                         self.assertTrue(
-                            soup.select('a.md-source[href="https://github.com/codestoria/cpp-folio"]')
+                            soup.select(
+                                'a.md-source[href="https://github.com/codestoria/cpp-folio"]'
+                            )
                         )
                         switches = soup.select("a.md-select__link[hreflang]")
                         self.assertEqual(
