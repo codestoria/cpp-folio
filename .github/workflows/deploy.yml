@@ -16,34 +16,79 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-site:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-      - name: Install dependencies
+
+      - name: Install Python dependencies
         run: uv sync --locked
+
+      - name: Build site (strict)
+        run: uv run --locked mkdocs build --strict
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: mkdocs-site
+          path: site
+          retention-days: 1
+
+  build-pdf:
+    needs: build-site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Install Mermaid CLI dependencies
+        run: npm ci
+
       - name: Install PDF system dependencies and Chinese fonts
-        run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-cjk
-      - name: Run tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-cjk
+
+      - name: Run full test suite
         run: uv run --locked python -m unittest discover -s tests -v
-      - name: Build site and PDF books
+
+      - name: Generate bilingual PDF books
         env:
           MERMAID_PUPPETEER_CONFIG: scripts/puppeteer-ci.json
-        run: |
-          uv run --locked python scripts/build_pdf.py
+        run: uv run --locked python scripts/build_pdf.py
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
   deploy:
-    needs: build
+    needs: build-pdf
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:

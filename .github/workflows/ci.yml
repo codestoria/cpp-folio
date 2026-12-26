@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**.jpg"
+      - "**.png"
+      - "**.svg"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Check formatting
+        run: python3 scripts/format.py --check
+
+      - name: Run unit tests
+        env:
+          # Skip full PDF rendering if you add a guard in test_build_pdf.py;
+          # otherwise keep libpango/fonts installed here as well.
+          CI: "true"
+        run: uv run --locked python -m unittest discover -s tests -v
+
+      - name: Build MkDocs site (strict)
+        run: uv run --locked mkdocs build --strict
