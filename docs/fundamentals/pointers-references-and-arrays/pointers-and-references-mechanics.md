@@ -172,7 +172,7 @@ int& r;            // Ill-formed local definition
 
 The declaration of `p` is valid, but its value is indeterminate. Under C++17 and C++20, even testing `if (p)` before assigning a value would cause undefined behavior (UB). When you have no target yet, initialize the pointer to `nullptr`, as with `q`. You can safely test `q` before deciding whether to dereference it.
 
-A pointer with static storage duration and no explicit initializer is zero-initialized to a null pointer value. This applies to both a local `static int* p;` and a namespace-scope `int* p;`.
+A pointer with static storage duration and no explicit initializer is zero-initialized to a null pointer value. This applies to both a static local `int* p;` and a namespace-scope `int* p;`.
 
 The local definition `int& r;` is ill-formed because it provides no target for `r`. Writing `r = x;` on the next line would already require an object to assign to.
 
