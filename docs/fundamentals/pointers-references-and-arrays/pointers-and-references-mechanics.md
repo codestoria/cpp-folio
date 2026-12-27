@@ -651,6 +651,4 @@ When reading an assignment, **identify the object on the left**. In the opening 
 - [Reference declaration](https://en.cppreference.com/cpp/language/reference) — Check which reference types you can form and when a reference can dangle.
 - [Itanium C++ ABI, Reference Parameters](https://itanium-cxx-abi.github.io/cxx-abi/abi.html#reference-parameters) — See how a reference argument is passed across a function call.
 
-[^abi]: **Application binary interface (ABI).**
-
-    An ABI defines low-level binary compatibility — such as argument registers, struct layout, and name mangling — for a target platform and compiler toolchain, separate from the C++ standard's abstract-machine semantics.
+[^abi]: **Application binary interface (ABI):** An ABI defines low-level binary compatibility — such as argument registers, struct layout, and name mangling — for a target platform and compiler toolchain, separate from the C++ standard's abstract-machine semantics.
