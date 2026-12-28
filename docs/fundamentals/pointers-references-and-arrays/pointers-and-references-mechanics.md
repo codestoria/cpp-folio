@@ -202,18 +202,22 @@ In each case, initialization establishes the binding. A later assignment writes 
 
 ### References (usually) bind only to matching types
 
-In most cases, a reference can bind only to an object whose type matches its referenced type. There are a few exceptions, such as when binding a base-class reference to a derived-class object in inheritance.
+In most cases, a reference can bind only to an object whose type matches its referenced type. Notable exceptions include binding a base-class reference to a derived-class object, or adding `const` qualifiers when binding to a `const` reference.
 
-If you attempt to bind a reference to an object of a different type, the compiler tries to implicitly convert the object to the referenced type and then bind the reference to the result of that conversion.
+If you try to bind a non-`const` lvalue reference (`T&`) to an object of a different type, the declaration is ill-formed. Unlike `const` lvalue references or rvalue references, a non-`const` lvalue reference cannot materialize a temporary from an implicit conversion.
+
+!!! note "A non-`const` lvalue reference requires a matching type"
+
+    Type mismatches when initializing a `T&` fail at compile time. The compiler will not perform an implicit conversion to create a temporary object that a non-`const` lvalue reference can bind to.
 
 ```cpp
 int main() {
     int value = 5;
-    int& ref = value;  // Okay: referenced type (int) matches initializer type
+    int& ref = value;           // Okay: referenced type (int) matches initializer type
 
     double ratio = 6.0;
-    int& bad_ref1 = ratio;     // Error: cannot bind int& to double (conversion yields an rvalue)
-    double& bad_ref2 = value;  // Error: cannot bind double& to int (conversion yields an rvalue)
+    int& bad_ref1 = ratio;      // Error: cannot bind non-const lvalue reference to double
+    double& bad_ref2 = value;   // Error: cannot bind non-const lvalue reference to int
 }
 ```
 
