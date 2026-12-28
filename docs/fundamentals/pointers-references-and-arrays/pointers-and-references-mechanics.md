@@ -54,8 +54,8 @@ The second line of output hides an important difference. **`*ptr` names `b`, and
 ## What you'll learn
 
 - Distinguish a pointer's own identity from the identity of its target.
-- Predict the effects of initialization, assignment, and multiple levels of indirection.
-- Recognize uninitialized and null pointers, and spot dangling pointers and references.
+- Predict the effects of initialization, binding rules (matching types, no references to references), assignment, and multiple levels of indirection.
+- Recognize uninitialized and null pointers, and spot dangling pointers and references caused by independent lifetimes.
 - Explain how nullability, ownership, and object lifetime affect the use of pointers and references.
 - Separate C++ language guarantees from ABI conventions and compiler optimizations.
 
@@ -631,6 +631,9 @@ Try compiling with `-O0` to see whether the compiler allocates additional stack 
 
 - **Testing an uninitialized local pointer with `if (p)`:** Initialize it before the first read.
 - **Using `ref = other` to redirect a reference:** Use a pointer or a `std::reference_wrapper` when you need to change targets.
+- **Binding a non-`const` lvalue reference (`T&`) to a different type:** A `T&` cannot bind to a temporary created by an implicit conversion; make sure the types match (or use `const T&` when appropriate).
+- **Assuming a reference and its target share the same lifetime:** Outside lifetime-extension cases, their lifetimes are independent—destroying the reference leaves the target intact, while destroying the target leaves the reference dangling.
+- **Thinking `int& r2 = r1;` creates a reference to a reference:** It simply binds `r2` directly to the same underlying object as `r1`.
 - **Treating a null check as a lifetime check:** Track the owner and the operations that invalidate pointers and references.
 - **Returning a reference to an automatic local object:** Return the value directly.
 - **Using `sizeof(ref)` to estimate storage for a binding:** Remember that `sizeof(ref)` measures the referenced type. It tells you nothing about the storage used to implement the binding.
