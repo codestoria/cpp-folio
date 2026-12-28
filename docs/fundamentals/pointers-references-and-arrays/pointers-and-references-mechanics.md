@@ -509,7 +509,7 @@ A pointer can be safe to test even when it cannot be dereferenced. A reference m
 | `int* p = nullptr;` | Test `p` or assign it an address. Dereferencing it is invalid. |
 | Automatic local `int* p;` | Assign a value before reading or testing `p`. |
 | `p` points to a live, initialized `int` | Read the integer through `*p`. |
-| Target destroyed before the reference or pointer | Do not read or write through the dangling alias; replace or retire it. |
+| Target destroyed before the reference or pointer | Do not read or write through the dangling pointer or reference; replace or retire it. |
 
 A pointer or reference **dangles** when the object it refers to ends its lifetime earlier.
 
