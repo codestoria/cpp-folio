@@ -213,11 +213,11 @@ If you try to bind a non-`const` lvalue reference (`T&`) to an object of a diffe
 ```cpp
 int main() {
     int value = 5;
-    int& ref = value;           // Okay: referenced type (int) matches initializer type
+    int& ref = value;          // Okay: referenced type (int) matches initializer type
 
     double ratio = 6.0;
-    int& bad_ref1 = ratio;      // Error: cannot bind non-const lvalue reference to double
-    double& bad_ref2 = value;   // Error: cannot bind non-const lvalue reference to int
+    int& bad_ref1 = ratio;     // Error: cannot bind non-const lvalue reference to double
+    double& bad_ref2 = value;  // Error: cannot bind non-const lvalue reference to int
 }
 ```
 
