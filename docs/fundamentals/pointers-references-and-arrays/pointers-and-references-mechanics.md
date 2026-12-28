@@ -221,45 +221,6 @@ int main() {
 }
 ```
 
-### Assignment cannot reseat a reference
-
-The opening example ended with two equal values. To see which object each name identifies, try writing through both the pointer and the reference.
-
-```cpp
-#include <iostream>
-
-int main() {
-    int first = 10;
-    int second = 20;
-    int* ptr = &first;
-    int& ref = first;
-
-    ptr = &second;
-    *ptr = 30;
-    ref = second;
-    ref = 40;
-
-    std::cout << first << ' ' << second << '\n';
-}
-```
-
-Output:
-
-```text
-40 30
-```
-
-Initially, `ptr` points to `first` and `ref` names `first`. Follow the two integers after each assignment:
-
-| Expression | Effect | `first` | `second` |
-| --- | --- | --- | --- |
-| `ptr = &second` | Redirects `ptr` to `second` | `10` | `20` |
-| `*ptr = 30` | Writes through `ptr` to `second` | `10` | `30` |
-| `ref = second` | Copies the current value of `second` into `first` | `30` | `30` |
-| `ref = 40` | Writes to `first` again | `40` | `30` |
-
-For a class type, assignment through a reference calls the selected assignment operator on the referenced object. The binding stays the same.
-
 ### Scope, duration, and independent lifetimes
 
 Reference variables follow the same scope and storage duration rules as ordinary variables.
@@ -303,6 +264,45 @@ Output:
 5
 5
 ```
+
+### Assignment cannot reseat a reference
+
+The opening example ended with two equal values. To see which object each name identifies, try writing through both the pointer and the reference.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int first = 10;
+    int second = 20;
+    int* ptr = &first;
+    int& ref = first;
+
+    ptr = &second;
+    *ptr = 30;
+    ref = second;
+    ref = 40;
+
+    std::cout << first << ' ' << second << '\n';
+}
+```
+
+Output:
+
+```text
+40 30
+```
+
+Initially, `ptr` points to `first` and `ref` names `first`. Follow the two integers after each assignment:
+
+| Expression | Effect | `first` | `second` |
+| --- | --- | --- | --- |
+| `ptr = &second` | Redirects `ptr` to `second` | `10` | `20` |
+| `*ptr = 30` | Writes through `ptr` to `second` | `10` | `30` |
+| `ref = second` | Copies the current value of `second` into `first` | `30` | `30` |
+| `ref = 40` | Writes to `first` again | `40` | `30` |
+
+For a class type, assignment through a reference calls the selected assignment operator on the referenced object. The binding stays the same.
 
 ### Storing aliases in a container
 
