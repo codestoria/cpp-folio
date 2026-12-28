@@ -458,7 +458,7 @@ Keep three rules in mind during code review:
 
 ## Further reading
 
+- [Qualification conversions (`[conv.qual]`)](https://timsong-cpp.github.io/cppwp/n4861/conv.qual) — Check the formal rule for adding qualification at multiple pointer levels.
+- [References (`[dcl.ref]`)](https://timsong-cpp.github.io/cppwp/n4861/dcl.ref) — Review the restrictions on reference types.
 - [CV-qualifiers](https://en.cppreference.com/cpp/language/cv) — Check how a type's qualifiers restrict access through a particular expression.
 - [Implicit conversions](https://en.cppreference.com/cpp/language/implicit_conversion) — Use the qualification conversion rules to see why `int**` cannot convert to `const int**`.
-- [`[conv.qual]`](https://timsong-cpp.github.io/cppwp/n4861/conv.qual) — Check the formal rule for adding qualification at multiple pointer levels.
-- [`[dcl.ref]`](https://timsong-cpp.github.io/cppwp/n4861/dcl.ref) — Review the restrictions on reference types.
