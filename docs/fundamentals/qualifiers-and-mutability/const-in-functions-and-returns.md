@@ -544,10 +544,10 @@ When reviewing a function, decide who needs the restriction:
 
 ## Further reading
 
+- [Function declarations (`[dcl.fct]`)](https://timsong-cpp.github.io/cppwp/n4861/dcl.fct) — Review how parameter types are adjusted when forming a function type.
+- [Ranking implicit conversion sequences (`[over.ics.rank]`)](https://timsong-cpp.github.io/cppwp/n4861/over.ics.rank) — Compare conversion sequences when more than one overload is viable.
+- [Copy elision (`[class.copy.elision]`)](https://timsong-cpp.github.io/cppwp/n4861/class.copy.elision) — Check when a named local is eligible for NRVO or implicit move.
+- [Expression types (`[expr.type]`)](https://timsong-cpp.github.io/cppwp/n4861/expr.type) — Review cv-qualification adjustments for prvalues.
 - [Function declaration](https://en.cppreference.com/cpp/language/function) — Check which parameter qualifiers survive when the compiler forms a function type.
 - [Overload resolution](https://en.cppreference.com/cpp/language/overload_resolution) — Compare how reference binding and qualification conversions affect candidate ranking.
 - [Copy elision](https://en.cppreference.com/cpp/language/copy_elision) — Compare guaranteed prvalue construction with optional NRVO.
-- [`[dcl.fct]`](https://timsong-cpp.github.io/cppwp/n4861/dcl.fct) — Review how parameter types are adjusted when forming a function type.
-- [`[over.ics.rank]`](https://timsong-cpp.github.io/cppwp/n4861/over.ics.rank) — Compare conversion sequences when more than one overload is viable.
-- [`[class.copy.elision]`](https://timsong-cpp.github.io/cppwp/n4861/class.copy.elision) — Check when a named local is eligible for NRVO or implicit move.
-- [`[expr.type]`](https://timsong-cpp.github.io/cppwp/n4861/expr.type) — Review cv-qualification adjustments for prvalues.
