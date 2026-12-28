@@ -260,6 +260,50 @@ Initially, `ptr` points to `first` and `ref` names `first`. Follow the two integ
 
 For a class type, assignment through a reference calls the selected assignment operator on the referenced object. The binding stays the same.
 
+### Scope, duration, and independent lifetimes
+
+Reference variables follow the same scope and storage duration rules as ordinary variables.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int value = 5;
+    int& ref = value;
+
+    std::cout << ref << '\n';
+}  // value and ref end their lifetimes here
+```
+
+Aside from lifetime extension rules (such as binding to a `const` reference or temporary), a reference and its target have independent lifetimes:
+
+- A reference can be destroyed before the object it refers to.
+- The referenced object can be destroyed before the reference is used again.
+
+When a reference goes out of scope before its target, the target itself is unaffected.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int value = 5;
+
+    {
+        int& ref = value;
+        std::cout << ref << '\n';
+    }  // ref is destroyed here; value is unaffected
+
+    std::cout << value << '\n';
+}
+```
+
+Output:
+
+```text
+5
+5
+```
+
 ### Storing aliases in a container
 
 An ordinary reference cannot change targets, and an array cannot contain references. How can you store several aliases and redirect one of them later?
