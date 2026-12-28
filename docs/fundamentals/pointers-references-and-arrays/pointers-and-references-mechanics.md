@@ -265,6 +265,31 @@ Output:
 5
 ```
 
+#### No references to references
+
+Initializing one lvalue reference from another does not create a "reference to a reference." Because `first_ref` names `value`, using `first_ref` as an initializer binds `second_ref` directly to `value`.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int value = 0;
+    int& first_ref = value;       // Lvalue reference bound to value
+    int& second_ref = first_ref;  // Also an lvalue reference bound to value, not a reference to first_ref
+
+    second_ref = 42;
+    std::cout << value << ' ' << first_ref << ' ' << second_ref << '\n';
+    std::cout << std::boolalpha << (&second_ref == &value) << '\n';
+}
+```
+
+Output:
+
+```text
+42 42 42
+true
+```
+
 ### Assignment cannot reseat a reference
 
 The opening example ended with two equal values. To see which object each name identifies, try writing through both the pointer and the reference.
