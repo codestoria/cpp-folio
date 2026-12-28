@@ -513,4 +513,3 @@ Keep two questions separate:
 - [Lvalue-to-rvalue conversion (`[conv.lval]`)](https://timsong-cpp.github.io/cppwp/n4861/conv.lval) — Review the conversion rules around temporaries and rvalue expressions.
 - [Reference initialization](https://en.cppreference.com/cpp/language/reference_initialization) — Check when a reference binds directly and when a conversion creates a temporary.
 - [Object lifetime](https://en.cppreference.com/cpp/language/lifetime) — Look up the lifetime rules for temporaries in function calls and `new` expressions.
-- [`std::as_const`](https://en.cppreference.com/cpp/utility/as_const) — See how the deleted rvalue overload rejects temporaries and xvalues.
