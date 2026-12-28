@@ -196,7 +196,7 @@ Suppose `int x = 10;` is defined at namespace scope. Each of the four declaratio
 - **Function parameter.** The call `update(x)` binds the parameter to `x`.
 - **Function return type.** If `get_value` executes `return x;`, the call `get_value()` refers to `x`.
 - **Reference member.** The initialization `Holder h{x};` binds `h.ref` to `x`.
-- **`extern` declaration.** A definition such as `int& alias = x;` establishes the binding elsewhere.
+- **`extern` declaration.** A definition such as `int& alias = x;` establishes the binding elsewhere (a standalone `extern int& alias;` declaration without an initializer does not define the reference).
 
 In each case, initialization establishes the binding. A later assignment writes through that binding.
 
@@ -558,7 +558,7 @@ Each `local` is destroyed as its function returns. Reading the integer through e
 
 !!! danger "A null check cannot establish that an object is alive"
 
-    Once the target's storage duration ends, a pointer to that storage becomes invalid. In C++17 and C++20, dereferencing that invalid pointer has undefined behavior. Even comparing its value with `nullptr` has implementation-defined behavior.
+    Once the target's storage duration ends, a pointer to that storage becomes an invalid pointer value. In C++17 and C++20, dereferencing it is undefined behavior, and you should not rely on comparing an invalid pointer value against `nullptr` or other addresses in portable code.
 
 A reference requires a target when it binds, but the target can be destroyed before the next use. When a function **borrows** an object, it uses that object without taking ownership. If the function returns a pointer or reference to it, callers need to know how long the result remains valid.
 
@@ -570,7 +570,7 @@ The parameter types `int*` and `int&` give callers different ways to supply an i
 
 The C++ standard leaves it unspecified whether a reference requires storage. An application binary interface (ABI)[^abi] specifies how arguments are passed from the caller to the callee.
 
-On typical x86-64 Linux systems, the Itanium C++ ABI specifies that a reference parameter is passed as a pointer to the bound object. The System V AMD64 calling convention determines where that pointer goes. Despite its name, the Itanium C++ ABI is also used on architectures such as x86-64.
+On typical x86-64 Linux systems, the Itanium C++ ABI specifies that a reference parameter is passed as a pointer to the bound object. The System V AMD64 calling convention determines where that pointer goes. Despite its name, the Itanium C++ ABI is widely used across Unix-like platforms (including x86-64 and AArch64), whereas Windows x64 uses the Microsoft ABI.
 
 ### Inspecting generated assembly
 
