@@ -549,5 +549,6 @@ When reviewing a function, decide who needs the restriction:
 - [Copy elision (`[class.copy.elision]`)](https://timsong-cpp.github.io/cppwp/n4861/class.copy.elision) — Check when a named local is eligible for NRVO or implicit move.
 - [Expression types (`[expr.type]`)](https://timsong-cpp.github.io/cppwp/n4861/expr.type) — Review cv-qualification adjustments for prvalues.
 - [Function declaration](https://en.cppreference.com/cpp/language/function) — Check which parameter qualifiers survive when the compiler forms a function type.
+- [Member functions](https://en.cppreference.com/cpp/language/member_functions) — Look up ref-qualifiers (`&`, `&&`, `const &`, `const &&`) and deleted overloads.
 - [Overload resolution](https://en.cppreference.com/cpp/language/overload_resolution) — Compare how reference binding and qualification conversions affect candidate ranking.
 - [Copy elision](https://en.cppreference.com/cpp/language/copy_elision) — Compare guaranteed prvalue construction with optional NRVO.
