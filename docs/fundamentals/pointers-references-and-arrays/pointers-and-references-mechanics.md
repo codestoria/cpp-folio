@@ -631,7 +631,7 @@ Try compiling with `-O0` to see whether the compiler allocates additional stack 
 
 - **Testing an uninitialized local pointer with `if (p)`:** Initialize it before the first read.
 - **Using `ref = other` to redirect a reference:** Use a pointer or `std::reference_wrapper` when you need to reseat.
-- **Binding a non-`const` lvalue reference (`T&`) to a mismatched type:** It cannot bind to a temporary materialized by an implicit conversion; match the types or use `const T&` when appropriate.
+- **Binding a non-`const` lvalue reference (`T&`) to a mismatched type:** It cannot bind to a temporary materialized by an implicit conversion; match the types (or a compatible base/derived type) or use `const T&` when appropriate.
 - **Thinking `int& r2 = r1;` creates a reference to a reference:** It binds `r2` directly to the object named by `r1`.
 - **Assuming a reference and its target share the same lifetime:** Outside lifetime-extension rules, their lifetimes are independent.
 - **Treating a null check as a lifetime check:** Track the owner and the operations that invalidate pointers and references.
