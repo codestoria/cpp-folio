@@ -196,7 +196,7 @@ Suppose `int x = 10;` is defined at namespace scope. Each of the four declaratio
 - **Function parameter.** The call `update(x)` binds the parameter to `x`.
 - **Function return type.** If `get_value` executes `return x;`, the call `get_value()` refers to `x`.
 - **Reference member.** The initialization `Holder h{x};` binds `h.ref` to `x`.
-- **`extern` declaration.** A definition such as `int& alias = x;` establishes the binding elsewhere (a standalone `extern int& alias;` declaration without an initializer does not define the reference).
+- **`extern` declaration.** In another translation unit (where `x` is visible), a definition such as `int& alias = x;` establishes the binding; a standalone `extern int& alias;` declaration without an initializer does not define the reference (and repeating `int& alias = x;` in the same translation unit after `extern int& alias;` would conflict with the prior declaration/linkage rules).
 
 In each case, initialization establishes the binding. A later assignment writes through that binding.
 
@@ -485,7 +485,7 @@ int main() {
 
 The two assertions reach the same result in different ways. When given a reference type, `sizeof(int&)` measures the referenced type, `int`. When given the expression `ref`, `sizeof` measures the type of the object it names, just as `sizeof(value)` does. Neither form tells you how much storage the implementation uses for the binding.
 
-By contrast, `sizeof(ptr)` measures the pointer object itself. Its size can differ from `sizeof(int)`. On a typical x86-64 desktop, these sizes are 8 and 4 bytes, respectively. For a general `T&`, `sizeof(T&)` is ill-formed if `T` is an incomplete object type or a function type.
+By contrast, `sizeof(ptr)` measures the pointer object itself. Its size can differ from `sizeof(int)`. On a typical x86-64 desktop, these sizes are 8 and 4 bytes, respectively. For a general `T&`, `sizeof(T&)` is ill-formed if `T` is an incomplete type (such as a forward-declared class or an array of unknown bound) or a function type.
 
 ### What do `++p` and `++ref` change?
 
@@ -599,7 +599,7 @@ On an x86-64 Linux system with GCC, generate Intel-syntax assembly:
 g++ -std=c++20 -O2 -S -masm=intel abi.cpp -o abi.s
 ```
 
-Representative assembly, with symbol names simplified and directives omitted:
+Representative assembly (actual labels, directives, and instruction selection vary by compiler version, target triple, and ABI):
 
 ```asm
 read_pointer:
@@ -709,7 +709,7 @@ int& make_value() {
 
 ## Quick reference
 
-Assume `T` is a complete object type, `p` is a local variable of type `T*`, and `r` is a local reference of type `T&`. The examples assume that the types involved support the operations shown.
+Assume `T` is a complete object type, `p` is a local variable of type `T*`, and `r` is a local reference of type `T&`. The examples assume that the types involved support the operations shown (for `++r`, that `T` supports prefix `++`).
 
 | Property | Pointer variable `p` | Lvalue reference `r` |
 | --- | --- | --- |
@@ -721,7 +721,7 @@ Assume `T` is a complete object type, `p` is a local variable of type `T*`, and 
 | Access to the target | `*p`, `p->member` | `r`, `r.member` |
 | Multiple levels | `T**` points to a pointer | `T*&` binds to a pointer |
 | Size | `sizeof(p) == sizeof(T*)` | `sizeof(r) == sizeof(T)` |
-| Increment | `++p` advances within the permitted range | `++r` increments the target if supported |
+| Increment | `++p` advances within the permitted range | `++r` increments the target (when `T` supports prefix `++`) |
 | Can dangle | Yes | Yes |
 | Automatically owns the target | No | No |
 
