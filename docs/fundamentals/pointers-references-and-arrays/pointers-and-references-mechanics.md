@@ -200,6 +200,23 @@ Suppose `int x = 10;` is defined at namespace scope. Each of the four declaratio
 
 In each case, initialization establishes the binding. A later assignment writes through that binding.
 
+### References (usually) bind only to matching types
+
+In most cases, a reference can bind only to an object whose type matches its referenced type. There are a few exceptions, such as when binding a base-class reference to a derived-class object in inheritance.
+
+If you attempt to bind a reference to an object of a different type, the compiler tries to implicitly convert the object to the referenced type and then bind the reference to the result of that conversion.
+
+```cpp
+int main() {
+    int value = 5;
+    int& ref = value;       // Okay: referenced type (int) matches initializer type
+
+    double ratio = 6.0;
+    int& bad_ref1 = ratio;  // Error: cannot bind int& to double (conversion yields an rvalue)
+    double& bad_ref2 = value; // Error: cannot bind double& to int (conversion yields an rvalue)
+}
+```
+
 ### Assignment cannot reseat a reference
 
 The opening example ended with two equal values. To see which object each name identifies, try writing through both the pointer and the reference.
