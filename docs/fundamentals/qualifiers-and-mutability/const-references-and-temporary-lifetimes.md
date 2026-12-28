@@ -510,6 +510,7 @@ Keep two questions separate:
 
 - [Reference initialization (`[dcl.init.ref]`)](https://timsong-cpp.github.io/cppwp/n4861/dcl.init.ref) — Compare direct binding and binding after a conversion.
 - [Temporary objects (`[class.temporary]`)](https://timsong-cpp.github.io/cppwp/n4861/class.temporary) — Check which expressions extend a temporary's lifetime and which exceptions apply.
-- [Lvalue-to-rvalue conversion (`[conv.lval]`)](https://timsong-cpp.github.io/cppwp/n4861/conv.rval) — Review the conversion rules around temporaries and rvalue expressions.
+- [Lvalue-to-rvalue conversion (`[conv.lval]`)](https://timsong-cpp.github.io/cppwp/n4861/conv.lval) — Review the conversion rules around temporaries and rvalue expressions.
 - [Reference initialization](https://en.cppreference.com/cpp/language/reference_initialization) — Check when a reference binds directly and when a conversion creates a temporary.
 - [Object lifetime](https://en.cppreference.com/cpp/language/lifetime) — Look up the lifetime rules for temporaries in function calls and `new` expressions.
+- [`std::as_const`](https://en.cppreference.com/cpp/utility/as_const) — See how the deleted rvalue overload rejects temporaries and xvalues.
