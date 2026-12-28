@@ -204,7 +204,7 @@ In each case, initialization establishes the binding. A later assignment writes 
 
 In most cases, a reference can bind only to an object whose type matches its referenced type. Notable exceptions include binding a base-class reference to a derived-class object, or adding `const` qualifiers when binding to a `const` reference.
 
-If you try to bind a non-`const` lvalue reference (`T&`) to an object of a different type, the declaration is ill-formed. Unlike a `const` lvalue reference, a non-`const` lvalue reference cannot bind to a temporary materialized from an implicit conversion.
+If you try to bind a non-`const` lvalue reference (`T&`) to an object of a different type, the declaration is ill-formed. Unlike a `const` lvalue reference, a non-`const` lvalue reference cannot bind to a temporary materialized by an implicit conversion.
 
 !!! note "A non-`const` lvalue reference requires a matching type"
 
