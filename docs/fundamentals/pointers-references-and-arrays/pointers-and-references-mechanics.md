@@ -209,11 +209,11 @@ If you attempt to bind a reference to an object of a different type, the compile
 ```cpp
 int main() {
     int value = 5;
-    int& ref = value;       // Okay: referenced type (int) matches initializer type
+    int& ref = value;  // Okay: referenced type (int) matches initializer type
 
     double ratio = 6.0;
-    int& bad_ref1 = ratio;  // Error: cannot bind int& to double (conversion yields an rvalue)
-    double& bad_ref2 = value; // Error: cannot bind double& to int (conversion yields an rvalue)
+    int& bad_ref1 = ratio;     // Error: cannot bind int& to double (conversion yields an rvalue)
+    double& bad_ref2 = value;  // Error: cannot bind double& to int (conversion yields an rvalue)
 }
 ```
 
