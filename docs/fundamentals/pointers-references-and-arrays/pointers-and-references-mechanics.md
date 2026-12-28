@@ -502,16 +502,16 @@ If `ref` were an `int*&` bound to `p`, then `++ref` would advance `p` itself. In
 
 ### Null, uninitialized, and dangling pointers
 
-A pointer can be safe to test even when it cannot be dereferenced. The distinction matters when deciding whether a null check is enough.
+A pointer can be safe to test even when it cannot be dereferenced. A reference must bind at initialization, but its binding does not extend the target's lifetime.
 
 | Situation | What you can do |
 | --- | --- |
 | `int* p = nullptr;` | Test `p` or assign it an address. Dereferencing it is invalid. |
 | Automatic local `int* p;` | Assign a value before reading or testing `p`. |
 | `p` points to a live, initialized `int` | Read the integer through `*p`. |
-| The storage for the target has been released | Replace the invalid pointer value before using `p` again. |
+| Target destroyed before the reference or pointer | Do not read or write through the dangling alias; replace or retire it. |
 
-A reference must have a binding, but that binding can outlive the target. A pointer or reference **dangles** when it still refers to an object whose lifetime has ended.
+A pointer or reference **dangles** when the object it refers to ends its lifetime earlier.
 
 ### Why pointers and references to automatic locals dangle
 
